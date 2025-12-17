@@ -7,14 +7,15 @@
         <artifactId>yoj-backend-microservice</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
-
     <artifactId>yoj-backend-service-client</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <description>yoj-backend-service-client</description>
     <properties>
         <java.version>1.8</java.version>
     </properties>
+
+
     <dependencies>
+<!--        公共依赖-->
         <dependency>
             <groupId>com.yx</groupId>
             <artifactId>yoj-backend-common</artifactId>

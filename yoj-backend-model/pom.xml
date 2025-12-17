@@ -18,6 +18,7 @@
     </properties>
 
     <dependencies>
+<!--        公共依赖-->
         <dependency>
             <groupId>com.yx</groupId>
             <artifactId>yoj-backend-common</artifactId>
