@@ -14,6 +14,7 @@ import com.yx.yojbackendmodel.model.codesandbox.JudgeInfo;
 import com.yx.yojbackendmodel.model.dto.question.JudgeCase;
 import com.yx.yojbackendmodel.model.entity.Question;
 import com.yx.yojbackendmodel.model.entity.QuestionSubmit;
+import com.yx.yojbackendmodel.model.enums.JudgeInfoMessageEnum;
 import com.yx.yojbackendmodel.model.enums.QuestionSubmitStatusEnum;
 import com.yx.yojbackendserviceclient.service.QuestionFeignClient;
 import org.springframework.beans.factory.annotation.Value;
@@ -98,7 +99,7 @@ public class judgeServiceImpl implements JudgeService {
         //修改题目提交的状态
         questionSubmitUpdate = new QuestionSubmit();
         questionSubmitUpdate.setId(questionSubmitId);
-        if(executeCodeResponse.getStatus() == 1){
+        if(executeCodeResponse.getStatus() == 1 && judgeInfo.getMessage().equals(JudgeInfoMessageEnum.ACCEPTED.getText())){
             questionSubmitUpdate.setStatus(QuestionSubmitStatusEnum.SUCCEED.getValue());
         }else{
             questionSubmitUpdate.setStatus(QuestionSubmitStatusEnum.FAILED.getValue());
