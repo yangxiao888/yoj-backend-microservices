@@ -111,6 +111,7 @@ public class judgeServiceImpl implements JudgeService {
 
         //返回最新的提交信息
         QuestionSubmit questionSubmitResult= questionFeignClient.getQUestionSbmitById(questionSubmitId);
+        System.out.println("判题服务执行完毕");
         return questionSubmitResult;
     }
 }

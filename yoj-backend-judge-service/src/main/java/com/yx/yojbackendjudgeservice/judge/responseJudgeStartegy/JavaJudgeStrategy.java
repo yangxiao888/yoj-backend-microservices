@@ -22,6 +22,7 @@ public class JavaJudgeStrategy implements JudgeStrategy{
         Question question = judgeContext.getQuestion();
         List<String> outputList = judgeContext.getOutputList();
         JudgeInfo judgeInfo = judgeContext.getJudgeInfo();
+        //防止空指针
         Long memory = Optional.ofNullable(judgeInfo.getMemory()).orElse(0L);
         Long time = Optional.ofNullable(judgeInfo.getTime()).orElse(0L);
 

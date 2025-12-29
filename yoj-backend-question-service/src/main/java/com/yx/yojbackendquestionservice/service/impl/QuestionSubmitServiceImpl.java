@@ -23,6 +23,7 @@ import com.yx.yojbackendquestionservice.service.QuestionSubmitService;
 import com.yx.yojbackendquestionservice.service.QuestionService;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -47,6 +48,9 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
     @Resource
     @Lazy
     private JudgeFeignClient judgeFeignClient;
+
+    @Resource
+    private RabbitTemplate rabbitTemplate;
 
     /**
      * 题目提交
@@ -82,10 +86,14 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
             throw new BusinessException(ErrorCode.SYSTEM_ERROR,"题目提交失败");
         }
 
+        //向消息队列发送判题消息
+        rabbitTemplate.convertAndSend("judge.exchange", "judge.do", questionSubmit.getId());
+        System.out.println("发送消息成功");
+
         //todo 异步调用判题服务
-        CompletableFuture.runAsync(() -> {
+       /* CompletableFuture.runAsync(() -> {
             judgeFeignClient.doJudge(questionSubmit.getId());
-        });
+        });*/
 
         return questionSubmit.getId();
     }

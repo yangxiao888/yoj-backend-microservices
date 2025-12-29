@@ -28,6 +28,9 @@ public class JudgeContext {
 
     private QuestionSubmit questionSubmit;
 
+
     public void setJudgeInfo(com.yx.yojbackendmodel.model.codesandbox.JudgeInfo judgeInfo) {
+        this.judgeInfo = judgeInfo;
     }
+
 }

@@ -15,7 +15,21 @@
         <module name="yoj-backend-common" />
         <module name="yoj-backend-model" />
       </profile>
+      <profile name="Annotation profile for yuoj-code-sandbox" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="D:/Tools/apache-maven-3.9.4/mvn_repo/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar" />
+        </processorPath>
+        <module name="yuoj-code-sandbox" />
+      </profile>
     </annotationProcessing>
     <bytecodeTargetLevel target="23" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="yuoj-code-sandbox" options="-parameters" />
+    </option>
   </component>
 </project>
